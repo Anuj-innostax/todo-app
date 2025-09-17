@@ -1,0 +1,22 @@
+<h1>Welcome to My App</h1>
+<p>This is the home page.</p>
+
+<a routerLink="/todo">
+  <button>Go to Todo Page</button>
+</a>
+<br/>
+<br/>
+<button (click)="loadDog()">Get Dog</button>
+    <div *ngIf="dog">
+      <img [src]="dog.message" alt="Random Dog" width="300" style="border-radius: 12px; margin-top: 10px;" />
+    </div>
+
+<h3>Sample Todos from API</h3>
+<ul>
+  <li *ngFor="let todo of todos">
+    {{ todo.title }} <span [style.color]="todo.completed ? 'green' : 'red'">
+      ({{ todo.completed ? 'Done' : 'Pending' }})
+    </span>
+  </li>
+</ul>
+

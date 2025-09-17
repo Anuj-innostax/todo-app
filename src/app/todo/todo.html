@@ -1,0 +1,18 @@
+<div class="container">
+    <div *ngIf="dog">
+      <img [src]="dog.message" alt="Random Dog" width="300" style="border-radius: 12px; margin-top: 10px;" />
+    </div>
+  <h2>Angular Todo List</h2>
+
+  <div class="input-section">
+    <input [(ngModel)]="newTodo" placeholder="Enter a task" />
+    <button (click)="addTodo()">Add</button>
+  </div>
+
+  <ul>
+    <li *ngFor="let todo of todos; let i = index">
+      {{ todo }}
+      <button class="delete" (click)="deleteTodo(i)">Delete</button>
+    </li>
+  </ul>
+</div>
