@@ -6,6 +6,11 @@
 </a>
 <br/>
 <br/>
+<a routerLink="/parent">
+  <button>Go to Parent Page</button>
+</a>
+<br/>
+<br/>
 <button (click)="loadDog()">Get Dog</button>
     <div *ngIf="dog">
       <img [src]="dog.message" alt="Random Dog" width="300" style="border-radius: 12px; margin-top: 10px;" />

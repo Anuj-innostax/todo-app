@@ -18,8 +18,11 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from './home/home';
 import { TodoComponent } from './todo/todo';
+import { FormComponent } from './form/form';
+import { ParentComponent } from './parent/parent';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
-  { path: 'todo', component: TodoComponent }
+  { path: 'todo', component: TodoComponent },
+  { path: 'parent', component: ParentComponent}
 ];

@@ -10,9 +10,37 @@
   </div>
 
   <ul>
-    <li *ngFor="let todo of todos; let i = index">
-      {{ todo }}
-      <button class="delete" (click)="deleteTodo(i)">Delete</button>
-    </li>
-  </ul>
+  <li *ngFor="let todo of todos; let i = index" [ngClass]="todo.done ? 'task-completed' : 'todo-item'">
+    <input type="checkbox" [checked]="todo.done" (change)="markDone(i, $event)" class="checkbox-style" />
+    {{ todo.text }}
+    <button class="delete" (click)="deleteTodo(i)">Delete</button>
+  </li>
+</ul>
+
 </div>
+
+<!-- [checked]="todo.done"
+it is one way binding , It only displays the current value of todo.done in the checkbox.
+If you want to update todo.done when the user clicks, you must handle it with an event (change)
+
+[(ngModel)]="todo.done"
+
+Two-way binding (component ↔ view).
+
+It displays the current value of todo.done and automatically updates it when the user clicks.
+
+No need to manually write a markDone() method: -->
+
+
+
+
+
+<!-- ngModel creates a connection between the input field and your component variable (newTodo).
+
+Whatever the user types in the box is instantly stored in newTodo.
+
+Two-Way Data Binding ([( )] syntax) means:
+
+When the user changes the input → newTodo is updated automatically.
+
+If the value of newTodo changes in the component → the input box will also update. -->

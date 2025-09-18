@@ -1,0 +1,14 @@
+<div class="parent-container">
+  <h2>Todo Application</h2>
+
+  <!-- Child form component -->
+  <app-form (formSubmitted)="handleFormData($event)"></app-form>
+
+  <!-- Show submitted data -->
+  <div *ngIf="receivedData" class="submitted-data">
+    <h3>Data Received from Child:</h3>
+    <p><b>Name:</b> {{ receivedData.name }}</p>
+    <p><b>Email:</b> {{ receivedData.email }}</p>
+    <p><b>Age:</b> {{ receivedData.age }}</p>
+  </div>
+</div>

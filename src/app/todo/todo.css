@@ -38,3 +38,25 @@ button.delete {
   background: #dc3545;
   margin-left: 10px;
 }
+
+li input[type="checkbox"] {
+  margin-right: 8px;
+}
+.todo-item {
+    padding: 10px;
+  margin-bottom: 5px; 
+  border: 1px solid #ccc; 
+  border-radius: 5px;
+}
+.checkbox-style {
+   width: 24px;      
+  height: 24px;
+}
+.task-completed {
+    border: 3px solid #0ff007; 
+    padding: 10px;
+    margin-bottom: 5px; 
+    border-radius: 5px;
+}
+
+

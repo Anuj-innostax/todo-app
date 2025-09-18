@@ -1,0 +1,70 @@
+<div class="form-container">
+  <h2>Practice Form</h2>
+  <br/>
+  <p >Hello: {{ name }}</p>
+
+<!-- formRef: template reference variable and Angular assign the NgForm directive instance of this form to that variable. -->
+  <form #formRef="ngForm" (ngSubmit)="submitForm(formRef)">
+    <!-- Name Field -->
+    <div>
+      <label>Name:</label>
+      <input type="text" [(ngModel)]="name" name="name" required minlength="3" #nameCtrl="ngModel" />
+    </div>
+
+    <div *ngIf="nameCtrl.invalid && nameCtrl.touched">
+        <small *ngIf="nameCtrl.errors?.['required']" class="alert">Name is required.</small>
+        <small *ngIf="nameCtrl.errors?.['minlength']" class="alert">
+          Name must be at least 3 characters long.
+        </small>
+      </div>
+
+    <!-- Email Field -->
+    <div>
+      <label>Email:</label>
+      <input type="email" [(ngModel)]="email" name="email" required #emailCtrl="ngModel"/>
+    </div>
+
+    <div *ngIf="emailCtrl.invalid && emailCtrl.touched">
+        <small *ngIf="emailCtrl.errors?.['required']" class="alert">Email is required.</small>
+        <small *ngIf="emailCtrl.errors?.['email']" class="alert">Enter a valid email.</small>
+      </div>
+
+    <!-- Age Field -->
+    <div>
+      <label>Age:</label>
+      <input type="number" [(ngModel)]="age" name="age" required min="1" max="120" #ageCtrl="ngModel"/>
+    </div>
+
+    <div *ngIf="ageCtrl.invalid && ageCtrl.touched">
+    <small *ngIf="ageCtrl.errors?.['required']" class="alert">Age is required.</small>
+    <small *ngIf="ageCtrl.errors?.['min']" class="alert">Age must be at least 1.</small>
+    <small *ngIf="ageCtrl.errors?.['max']" class="alert">Age cannot exceed 120.</small>
+  </div>
+
+    <!-- <button type="submit" [disabled]="!name || !email || !age">Submit</button> -->
+     <!-- invalid checks if any of the feild is invalid it is true -->
+     <button type="submit" [disabled]="formRef.invalid">Submit</button> 
+  </form>
+</div>
+
+<!-- Internally [(ngModel)]="name" is treated as:
+[ngModel]="name"   -- one-way property binding it puts the value in name property from component to html input feild
+(ngModelChange)="name = $event"  event binding It fires every time the value inside the input changes (like on typing, deleting, pasting, etc.).
+
+$event contains the new value typed in the input box. -->
+
+
+
+<!-- errors is an object automatically created by Angular if validation fails.
+Example error object for your email input:
+
+{
+  "required": true,   // if input is empty
+  "email": true       // if input is not a valid email
+}
+If user leaves field empty → errors = { required: true } → first <small> shows.
+
+If user types an invalid email like "abc" → errors = { email: true } → second <small> shows.
+
+If user types a valid email like "abc@test.com" → errors = null → nothing shows. -->
+
